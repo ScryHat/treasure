@@ -7,4 +7,8 @@ neoForge {
     mods {
         scryhat_treasure { sourceSet sourceSets.main }
     }
+    unitTest {
+        enable()
+        testedMod = mods.scryhat_treasure
+    }
 }
