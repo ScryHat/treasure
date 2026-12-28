@@ -1,0 +1,15 @@
+subprojects {
+    apply plugin: 'java'
+    group = 'com.scryhat'
+    version = '0.1.0-SNAPSHOT'
+    base.archivesName = "${rootProject.name}-${project.name}"
+    java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+    sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
+
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+            expand(version: project.version)
+        }
+    }
+}

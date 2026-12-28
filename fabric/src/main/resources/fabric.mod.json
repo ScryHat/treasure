@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scryhat_treasure",
+  "version": "${version}",
+  "name": "ScryHat Treasure",
+  "entrypoints": {
+    "main": ["com.scryhat.treasure.TreasureFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.2",
+    "java": ">=25"
+  }
+}
