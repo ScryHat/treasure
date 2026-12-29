@@ -6,7 +6,7 @@ license="All Rights Reserved"
 modId="scryhat_treasure"
 version="${version}"
 displayName="ScryHat Treasure"
-description="Minecraft mod for treasure and loot."
+description="Opt-in treasure pools with server-side Luck and Magic Find attunement."
 
 [[dependencies.scryhat_treasure]]
 modId="neoforge"

@@ -1,0 +1,20 @@
+{
+  "id": "treasure",
+  "minecraft": "26.2",
+  "version": "0.1.0-beta.1",
+  "name": "Treasure",
+  "description": "Add opt-in treasure pools with player-specific Luck and Magic Find bonuses.",
+  "side": "both",
+  "requirements": {
+    "fabric": [
+      {"name": "Fabric Loader", "min": "0.20.1"},
+      {"name": "Fabric API", "min": "0.156.0"},
+      {"name": "Java", "min": "25"}
+    ],
+    "neoforge": [
+      {"name": "NeoForge", "min": "26.2.0.95"},
+      {"name": "Java", "min": "25"}
+    ]
+  },
+  "changelog": "First beta for Fabric and NeoForge. Adds gradual Luck and Magic Find attunement, configurable reward pools, and commands to inspect bonuses and grant rewards. No pools ship by default and vanilla loot tables are unchanged."
+}

@@ -3,6 +3,8 @@
   "id": "scryhat_treasure",
   "version": "${version}",
   "name": "ScryHat Treasure",
+  "description": "Opt-in treasure pools with server-side Luck and Magic Find attunement.",
+  "license": "All Rights Reserved",
   "entrypoints": {
     "main": ["com.scryhat.treasure.TreasureFabric"]
   },
