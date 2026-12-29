@@ -1,7 +1,7 @@
 {
   "id": "treasure",
   "minecraft": "26.2",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "name": "Treasure",
   "description": "Add opt-in treasure pools with player-specific Luck and Magic Find bonuses.",
   "side": "both",
@@ -16,5 +16,5 @@
       {"name": "Java", "min": "25"}
     ]
   },
-  "changelog": "First beta for Fabric and NeoForge. Adds gradual Luck and Magic Find attunement, configurable reward pools, and commands to inspect bonuses and grant rewards. No pools ship by default and vanilla loot tables are unchanged."
+  "changelog": "Adds animated reward chests with personal or shared claims and optional Lockbox integration. Break-on-failure chests warn before picking and drop datapack-configurable salvage only on a final jam. Ordinary chests and vanilla loot tables are unchanged."
 }

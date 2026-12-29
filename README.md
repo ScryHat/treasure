@@ -1,8 +1,9 @@
 # ScryHat Treasure
 
 Treasure adds opt-in reward pools to Minecraft 26.2. Luck increases quantity
-and Magic Find increases the relative weights of eligible rewards. **No pools
-ship by default**, and vanilla loot tables stay unchanged.
+and Magic Find increases the relative weights of eligible rewards. **No normal
+reward pools ship by default.** Break-on-failure chests have [overridable
+salvage tables](docs/rewards.md#break-on-failure-optional). Vanilla tables stay unchanged.
 
 ## Install
 
@@ -13,8 +14,8 @@ for your loader and install it on both the server and client.
 - **NeoForge:** 26.2.0.95 or newer in the 26.2 series.
 
 No other ScryHat mods are required. Run `/treasure` to inspect attunement.
-See the [reward guide](docs/rewards.md) for a datapack example, commands
-and the server API.
+See the [reward guide](docs/rewards.md) for a datapack example, commands,
+[dungeon chests and party drops](docs/rewards.md#dungeon-rewards), and the server API.
 
 ## Build
 

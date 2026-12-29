@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "treasure_tests",
+  "version": "1.0.0",
+  "entrypoints": {
+    "fabric-gametest": ["com.scryhat.treasure.FabricDungeonTest"]
+  },
+  "depends": {"scryhat_parties": "*", "scryhat_treasure": "*"}
+}

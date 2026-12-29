@@ -76,19 +76,23 @@ public final class Treasure {
         return new Stats(luck, find);
     }
 
-    private record Catalog(Attunement.Settings settings, Map<Identifier, TreasurePool> pools) {
+    record Catalog(Attunement.Settings settings, DungeonLoot.Settings drops, Map<Identifier, TreasurePool> pools) {
         static Catalog load(ResourceManager resources) {
             var settings = new HashMap<Identifier, Attunement.Settings>();
             var pools = new HashMap<Identifier, TreasurePool>();
+            var drops = new HashMap<Identifier, DungeonLoot.Settings>();
+            SimpleJsonResourceReloadListener.scanDirectory(resources, FileToIdConverter.json("treasure_drops"),
+                    JsonOps.INSTANCE, DungeonLoot.Settings.CODEC, drops);
             SimpleJsonResourceReloadListener.scanDirectory(resources, FileToIdConverter.json("treasure_settings"),
                     JsonOps.INSTANCE, Attunement.Settings.CODEC, settings);
             SimpleJsonResourceReloadListener.scanDirectory(resources, FileToIdConverter.json("treasure"),
                     JsonOps.INSTANCE, TreasurePool.CODEC, pools);
-            return new Catalog(settings.getOrDefault(SETTINGS, Attunement.Settings.DEFAULT), pools);
+            return new Catalog(settings.getOrDefault(SETTINGS, Attunement.Settings.DEFAULT),
+                    drops.getOrDefault(Identifier.fromNamespaceAndPath(MOD_ID, "settings"), DungeonLoot.Settings.DEFAULT), pools);
         }
     }
 
-    private static Catalog catalog(MinecraftServer server) {
+    static Catalog catalog(MinecraftServer server) {
         return CATALOGS.computeIfAbsent(server.getResourceManager(), Catalog::load);
     }
 

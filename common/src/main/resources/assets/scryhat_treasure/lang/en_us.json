@@ -1,3 +1,12 @@
 {
-  "attribute.name.scryhat_treasure.magic_find": "Magic Find"
+  "attribute.name.scryhat_treasure.magic_find": "Magic Find",
+  "block.scryhat_treasure.wayfarer_chest": "Wayfarer Chest",
+  "block.scryhat_treasure.briarwood_chest": "Briarwood Chest",
+  "block.scryhat_treasure.ember_vault_chest": "Ember Vault",
+  "block.scryhat_treasure.high_crown_chest": "High Crown Chest",
+  "entity.scryhat_treasure.reward_drop": "Treasure",
+  "treasure.chest.locked": "Locked",
+  "treasure.chest.warning_unavailable": "This chest breaks on failure. Update Lockbox to pick it or use a matching key.",
+  "treasure.chest.claimed": "Already claimed",
+  "treasure.chest.unconfigured": "No reward pool configured"
 }

@@ -1,0 +1,8 @@
+{
+  "min_rolls": 2,
+  "max_rolls": 2,
+  "common": {"item":"minecraft:stone","weight":0},
+  "magic": {"item":"minecraft:iron_ingot","weight":0},
+  "rare": {"item":"minecraft:diamond","weight":1},
+  "unique": {"item":"minecraft:emerald","weight":0}
+}

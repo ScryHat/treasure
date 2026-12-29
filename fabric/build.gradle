@@ -8,3 +8,19 @@ dependencies {
     implementation 'net.fabricmc.fabric-api:fabric-api:0.156.0+26.2'
     testImplementation 'net.fabricmc:fabric-loader-junit:0.20.1'
 }
+
+if (providers.gradleProperty('fabricPartiesJar').isPresent()) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = 'treasure_tests'
+        enableGameTests = true
+        enableClientGameTests = false
+    }
+    sourceSets.gametest.java.srcDir rootProject.file('common/src/gametest/java')
+    sourceSets.gametest.resources.srcDir rootProject.file('common/src/gametest/resources')
+    dependencies { gametestImplementation files(providers.gradleProperty('fabricPartiesJar').get()) }
+    if (providers.gradleProperty('fabricLockboxJar').isPresent()) {
+        sourceSets.gametest.java.srcDir rootProject.file('common/src/lockboxTest/java')
+        dependencies { gametestImplementation files(providers.gradleProperty('fabricLockboxJar').get()) }
+    }
+}

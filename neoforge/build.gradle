@@ -12,3 +12,29 @@ neoForge {
         testedMod = mods.scryhat_treasure
     }
 }
+
+if (providers.gradleProperty('neoForgePartiesJar').isPresent()) {
+    sourceSets {
+        gametest {
+            java.srcDir rootProject.file('common/src/gametest/java')
+            resources.srcDir rootProject.file('common/src/gametest/resources')
+            compileClasspath += sourceSets.main.output
+            runtimeClasspath += sourceSets.main.output
+        }
+    }
+    neoForge.addModdingDependenciesTo(sourceSets.gametest)
+    neoForge.mods.scryhat_treasure.sourceSet sourceSets.gametest
+    neoForge.runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = layout.buildDirectory.dir('dungeon-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'treasure_tests'
+        }
+    }
+    dependencies { gametestImplementation files(providers.gradleProperty('neoForgePartiesJar').get()) }
+    if (providers.gradleProperty('neoForgeLockboxJar').isPresent()) {
+        sourceSets.gametest.java.srcDir rootProject.file('common/src/lockboxTest/java')
+        dependencies { gametestImplementation files(providers.gradleProperty('neoForgeLockboxJar').get()) }
+    }
+}

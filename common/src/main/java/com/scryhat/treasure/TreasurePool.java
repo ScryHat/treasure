@@ -18,13 +18,14 @@ record TreasurePool(int min, int max, boolean luck, boolean magicFind,
                     Tier common, Tier magic, Tier rare, Tier unique) {
     private static final int LIMIT = 4096;
 
-    record Tier(Optional<Item> item, Optional<Identifier> pool, int weight, boolean eligible) {
+    record Tier(Optional<Item> item, Optional<Identifier> pool, int weight, boolean eligible, boolean exceptional) {
         static Codec<Tier> codec(boolean eligible) {
             return RecordCodecBuilder.<Tier>create(i -> i.group(
                     BuiltInRegistries.ITEM.byNameCodec().optionalFieldOf("item").forGetter(Tier::item),
                     Identifier.CODEC.optionalFieldOf("pool").forGetter(Tier::pool),
                     Codec.intRange(0, Integer.MAX_VALUE).fieldOf("weight").forGetter(Tier::weight),
-                    Codec.BOOL.optionalFieldOf("magic_find", eligible).forGetter(Tier::eligible)
+                    Codec.BOOL.optionalFieldOf("magic_find", eligible).forGetter(Tier::eligible),
+                    Codec.BOOL.optionalFieldOf("exceptional", false).forGetter(Tier::exceptional)
             ).apply(i, Tier::new)).validate(t -> t.item.isPresent() == t.pool.isPresent() || t.item.orElse(null) == Items.AIR
                     ? DataResult.error(() -> "Specify one non-air item or nested pool") : DataResult.success(t));
         }
@@ -68,18 +69,40 @@ record TreasurePool(int min, int max, boolean luck, boolean magicFind,
     }
 
     List<Item> roll(Map<Identifier, TreasurePool> pools, Treasure.Stats stats, RandomSource random) {
+        return rewards(pools, stats, random).stream().map(Reward::item).toList();
+    }
+
+    record Reward(Item item, DungeonLoot.Rarity rarity) {}
+
+    private DungeonLoot.Rarity rarity(Tier tier) {
+        if (tier.exceptional) return DungeonLoot.Rarity.EXCEPTIONAL;
+        if (tier == unique) return DungeonLoot.Rarity.UNIQUE;
+        if (tier == rare) return DungeonLoot.Rarity.RARE;
+        if (tier == magic) return DungeonLoot.Rarity.MAGIC;
+        return DungeonLoot.Rarity.COMMON;
+    }
+
+    List<Reward> rewards(Map<Identifier, TreasurePool> pools, Treasure.Stats stats, RandomSource random) {
+        return rewards(pools, stats, random, 0);
+    }
+
+    List<Reward> rewards(Map<Identifier, TreasurePool> pools, Treasure.Stats stats, RandomSource random, int chestBonus) {
         int count = quantity(random.nextIntBetweenInclusive(min, max), luck ? stats.luck() : 0, random);
-        var items = new ArrayList<Item>(count);
+        // Multiply the whole eligible weight, including its baseline when the player has no Magic Find.
+        double quality = magicFind ? stats.magicFind() + chestBonus * (1 + stats.magicFind() / 100) : 0;
+        var items = new ArrayList<Reward>(count);
         for (int i = 0; i < count; i++) {
-            var tier = draw(magicFind ? stats.magicFind() : 0, random);
+            var tier = draw(quality, random);
+            var rarity = rarity(tier);
             // A reference substitutes a single item, never another top-level award.
             for (int depth = 0; tier.pool.isPresent(); depth++) {
                 var id = tier.pool.get();
                 var nested = pools.get(id);
                 if (nested == null || depth >= 32) throw new IllegalArgumentException("Missing or too deeply nested pool: " + id);
                 tier = nested.draw(0, random);
+                if (rarity != DungeonLoot.Rarity.EXCEPTIONAL) rarity = nested.rarity(tier);
             }
-            items.add(tier.item.orElseThrow());
+            items.add(new Reward(tier.item.orElseThrow(), rarity));
         }
         return items;
     }

@@ -6,7 +6,8 @@
   "description": "Opt-in treasure pools with server-side Luck and Magic Find attunement.",
   "license": "All Rights Reserved",
   "entrypoints": {
-    "main": ["com.scryhat.treasure.TreasureFabric"]
+    "main": ["com.scryhat.treasure.TreasureFabric"],
+    "client": ["com.scryhat.treasure.TreasureFabricClient"]
   },
   "depends": {
     "fabric-api": ">=0.156.0",
