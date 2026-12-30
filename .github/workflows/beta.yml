@@ -1,9 +1,0 @@
-name: Publish beta
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: write
-jobs:
-  beta:
-    uses: ScryHat/scryhat-mc-mods/.github/workflows/publish-beta.yml@2a22b529d65a2309ba50815625d200c3958ba17e

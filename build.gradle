@@ -1,4 +1,5 @@
-version = new groovy.json.JsonSlurper().parse(file('beta.json')).version
+def releaseManifest = file('release.json')
+version = new groovy.json.JsonSlurper().parse(releaseManifest.exists() ? releaseManifest : file('beta.json')).version
 
 subprojects {
     apply plugin: 'java'
